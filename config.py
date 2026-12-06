@@ -60,10 +60,27 @@ CHANNEL_ID = env_int("CHANNEL_ID")
 TG_BOT_WORKERS = env_int("TG_BOT_WORKERS", 16)
 PORT = env_int("PORT", 8080)
 
+# Four existing channels remain required for backwards compatibility.
+# Channels 5 and 6 are optional until their IDs are configured.
 FSUB_CHANNELS = []
 
-for n in range(1, 5):
-    channel_id = env_int(f"FSUB_CHANNEL_{n}_ID")
+for n in range(1, 7):
+    raw_channel_id = os.getenv(f"FSUB_CHANNEL_{n}_ID", "").strip()
+
+    if not raw_channel_id:
+        if n <= 4:
+            raise RuntimeError(
+                f"Missing required environment variable: FSUB_CHANNEL_{n}_ID"
+            )
+        continue
+
+    try:
+        channel_id = int(raw_channel_id)
+    except ValueError as exc:
+        raise RuntimeError(
+            f"FSUB_CHANNEL_{n}_ID must be an integer"
+        ) from exc
+
     link = os.getenv(
         f"FSUB_CHANNEL_{n}_LINK",
         ""
@@ -75,6 +92,9 @@ for n in range(1, 5):
         "number": n
     })
 
+if len(FSUB_CHANNELS) < 4:
+    raise RuntimeError("At least the four existing FSUB channels must be configured.")
+
 START_MSG = os.getenv(
     "START_MSG",
     "👋 Hello {first}!\n\n"
@@ -84,9 +104,9 @@ START_MSG = os.getenv(
 FORCE_MSG = os.getenv(
     "FORCE_MSG",
     "🔒 To receive your file, send a join request "
-    "to all four channels below.\n\n"
+    "to all required channels below.\n\n"
     "Your request counts while it is waiting for approval. "
-    "Tap Try Again after sending all four requests."
+    "Tap Try Again after sending all requests."
 )
 
 START_PIC = os.getenv("START_PIC", "").strip()

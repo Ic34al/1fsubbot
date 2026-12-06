@@ -61,6 +61,7 @@ async def is_member(client, user_id, channel_id):
         )
         return False
 
+
 async def channel_is_satisfied(client, user_id, channel_id):
     if user_id in ADMINS:
         return True
@@ -71,9 +72,6 @@ async def channel_is_satisfied(client, user_id, channel_id):
 
     status = await db.get_request_status(user_id, channel_id)
     return status == "requested"
-
-
-
 
 
 async def all_channels_satisfied(client, user_id):
@@ -106,7 +104,11 @@ async def all_channels_satisfied(client, user_id):
             )
             return False
 
-    LOG.info("ALL FOUR FSUB CHANNELS PASSED for user=%s", user_id)
+    LOG.info(
+        "ALL %s FSUB CHANNELS PASSED for user=%s",
+        len(FSUB_CHANNELS),
+        user_id
+    )
     return True
 
 

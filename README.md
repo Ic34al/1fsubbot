@@ -157,3 +157,19 @@ published by the Free Software Foundation, either version 3 of the License, or
 
    **Star this Repo if you Liked it ⭐⭐⭐**
 
+
+
+### Force-subscription channels (up to six)
+
+The bot supports six force-subscription channels. The original four settings remain required.
+To enable channels 5 and 6, add these Heroku Config Vars:
+
+- `FSUB_CHANNEL_5_ID` — channel ID for FSub 5
+- `FSUB_CHANNEL_5_LINK` — optional existing join-request invite link; leave empty to let the bot create one
+- `FSUB_CHANNEL_6_ID` — channel ID for FSub 6
+- `FSUB_CHANNEL_6_LINK` — optional existing join-request invite link; leave empty to let the bot create one
+
+The bot creates a `creates_join_request=True` invite link when a link is not supplied.
+It must be an administrator in each configured channel with permission to invite users.
+Join requests to each configured channel are recorded independently, and a pending request
+satisfies that channel's force-subscription check just like the existing four channels.
