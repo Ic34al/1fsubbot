@@ -23,14 +23,14 @@ logging.basicConfig(
            "%(name)s | %(message)s",
 )
 
-LOGGER = logging.getLogger("FourChannelFSUB")
+LOGGER = logging.getLogger("SixChannelFSUB")
 
 
 class Bot(Client):
 
     def __init__(self):
         super().__init__(
-            name="four_channel_fsub_bot",
+            name="six_channel_fsub_bot",
             api_id=APP_ID,
             api_hash=API_HASH,
             bot_token=BOT_TOKEN,
@@ -52,7 +52,7 @@ class Bot(Client):
         self.username = me.username
 
         self.set_parse_mode(ParseMode.HTML)
-        
+
         self.db_channel = await self.get_chat(CHANNEL_ID)
 
         for channel in FSUB_CHANNELS:
@@ -74,8 +74,8 @@ class Bot(Client):
 
                 except Exception as exc:
                     LOGGER.exception(
-                        "Cannot create request link for %s",
-                        channel_id
+                        "Cannot create request link for channel %s",
+                        channel["number"]
                     )
 
                     await super().stop()
@@ -103,16 +103,17 @@ class Bot(Client):
         await self.web_runner.setup()
 
         await web.TCPSite(
-            self.web_runner,
-            "0.0.0.0",
-            PORT
+            app=self.web_runner,
+            host="0.0.0.0",
+            port=PORT
         ).start()
 
         await db.ping()
 
         LOGGER.info(
-            "Bot @%s started with four FSUB channels.",
-            self.username
+            "Bot @%s started with %s FSUB channels.",
+            self.username,
+            len(FSUB_CHANNELS)
         )
 
     async def stop(self, *args):
