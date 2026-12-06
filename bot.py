@@ -103,9 +103,9 @@ class Bot(Client):
         await self.web_runner.setup()
 
         await web.TCPSite(
-            app=self.web_runner,
-            host="0.0.0.0",
-            port=PORT
+            self.web_runner,
+            "0.0.0.0",
+            PORT
         ).start()
 
         await db.ping()
