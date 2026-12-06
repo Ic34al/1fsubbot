@@ -70,7 +70,7 @@ def parse_decoded_file_code(client, decoded):
 
 
 def welcome_markup(client):
-    """Show all four force-subscription channel links on plain /start."""
+    """Show every configured force-subscription channel link on plain /start."""
     rows = []
     links = []
 
